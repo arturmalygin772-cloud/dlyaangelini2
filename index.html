@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Артур + Ангелина ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; min-height: 100dvh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+      color: #5c3a4d; padding: 16px; overflow-x: hidden;
+    }
+    h1 {
+      font-size: clamp(22px, 6vw, 28px); font-weight: 700; margin-bottom: 24px;
+      color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(168, 50, 90, 0.25);
+    }
+    .stage {
+      width: 100%; max-width: 560px; height: 230px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 24px;
+      position: relative; display: flex; align-items: center; margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(214, 83, 128, 0.18); overflow: hidden;
+    }
+    .stage::before {
+      content: ''; position: absolute; left: 30px; right: 30px; top: 56%;
+      border-top: 2px dashed rgba(255, 117, 140, 0.35); z-index: 0;
+    }
+    .cat {
+      width: 80px; position: absolute; top: 52%; transform: translateY(-50%);
+      z-index: 1; display: flex; flex-direction: column; align-items: center;
+      transition: left 0.05s linear, right 0.05s linear, transform 0.3s ease;
+    }
+    .cat svg { width: 80px; height: 80px; overflow: visible; filter: drop-shadow(0 6px 12px rgba(120, 60, 80, 0.18)); }
+    .cat-name {
+      margin-top: 6px; font-size: 13px; font-weight: 600; color: #5c3a4d;
+      background: rgba(255, 255, 255, 0.88); padding: 3px 10px;
+      border-radius: 12px; box-shadow: 0 2px 6px rgba(168, 50, 90, 0.15); white-space: nowrap;
+    }
+    #leftCat { left: 16px; }
+    #rightCat { right: 16px; }
+    .eyes-happy { opacity: 0; transition: opacity 0.2s ease; }
+    .eyes-open { opacity: 1; transition: opacity 0.2s ease; }
+    .stage.together .eyes-happy { opacity: 1; }
+    .stage.together .eyes-open { opacity: 0; }
+    .stage.together #leftCat { transform: translateY(-50%) rotate(5deg); }
+    .stage.together #rightCat { transform: translateY(-50%) rotate(-5deg); }
+    .heart {
+      position: absolute; left: 50%; top: 18%; transform: translate(-50%, -50%) scale(0);
+      font-size: 36px; z-index: 2; opacity: 0; pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 4px 10px rgba(255, 50, 90, 0.35));
+    }
+    .stage.together .heart { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: beat 1.2s infinite 0.4s; }
+    @keyframes beat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.2); } }
+    .controls {
+      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(10px);
+      padding: 20px 24px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 24px rgba(214, 83, 128, 0.12);
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      width: 100%; max-width: 380px;
+    }
+    .label { font-size: 16px; font-weight: 600; color: #7a3e54; text-align: center; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 12px;
+      background: rgba(255, 117, 140, 0.25); border-radius: 10px; outline: none;
+      cursor: pointer; touch-action: pan-x;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 32px; height: 32px;
+      border-radius: 50%; background: linear-gradient(135deg, #ff5e7e, #ff94a8);
+      border: 3px solid #fff; box-shadow: 0 3px 10px rgba(255, 94, 126, 0.5); cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff5e7e, #ff94a8);
+      border: 3px solid #fff; box-shadow: 0 3px 10px rgba(255, 94, 126, 0.5); cursor: pointer;
+    }
+    @media (max-width: 420px) {
+      .stage { height: 205px; }
+      .cat { width: 68px; }
+      .cat svg { width: 68px; height: 68px; }
+      .cat-name { font-size: 12px; padding: 2px 8px; }
+      .heart { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Артур + Ангелина = ❤️</h1>
+
+  <div class="stage" id="stage">
+    <div class="cat" id="leftCat">
+      <svg viewBox="0 0 100 100">
+        <polygon points="18,42 22,12 45,30" fill="#ffb07c" stroke="#5c3a4d" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="82,42 78,12 55,30" fill="#ffb07c" stroke="#5c3a4d" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="23,37 25,19 39,31" fill="#ff8a9e"/>
+        <polygon points="77,37 75,19 61,31" fill="#ff8a9e"/>
+        <ellipse cx="50" cy="58" rx="38" ry="32" fill="#ffb07c" stroke="#5c3a4d" stroke-width="3.5"/>
+        <ellipse cx="28" cy="64" rx="6" ry="3.5" fill="#ff758c" opacity="0.6"/>
+        <ellipse cx="72" cy="64" rx="6" ry="3.5" fill="#ff758c" opacity="0.6"/>
+        <g class="eyes-open">
+          <circle cx="35" cy="54" r="4.5" fill="#5c3a4d"/><circle cx="36.5" cy="52.5" r="1.5" fill="#fff"/>
+          <circle cx="65" cy="54" r="4.5" fill="#5c3a4d"/><circle cx="66.5" cy="52.5" r="1.5" fill="#fff"/>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#5c3a4d" stroke-width="3.5" stroke-linecap="round">
+          <path d="M 29 55 Q 35 48 41 55"/><path d="M 59 55 Q 65 48 71 55"/>
+        </g>
+        <polygon points="46,61 54,61 50,65" fill="#ff6b8b"/>
+        <path d="M 43 68 Q 46.5 72 50 67 Q 53.5 72 57 68" fill="none" stroke="#5c3a4d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 10 56 L 22 58 M 10 64 L 22 63 M 90 56 L 78 58 M 90 64 L 78 63" stroke="#5c3a4d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="cat-name">Артур</span>
+    </div>
+
+    <div class="heart">❤️</div>
+
+    <div class="cat" id="rightCat">
+      <svg viewBox="0 0 100 100">
+        <polygon points="18,42 22,12 45,30" fill="#e5d4f7" stroke="#5c3a4d" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="82,42 78,12 55,30" fill="#e5d4f7" stroke="#5c3a4d" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="23,37 25,19 39,31" fill="#ff9eb5"/>
+        <polygon points="77,37 75,19 61,31" fill="#ff9eb5"/>
+        <ellipse cx="50" cy="58" rx="38" ry="32" fill="#e5d4f7" stroke="#5c3a4d" stroke-width="3.5"/>
+        <ellipse cx="28" cy="64" rx="6" ry="3.5" fill="#ff758c" opacity="0.6"/>
+        <ellipse cx="72" cy="64" rx="6" ry="3.5" fill="#ff758c" opacity="0.6"/>
+        <g class="eyes-open">
+          <circle cx="35" cy="54" r="4.5" fill="#5c3a4d"/><circle cx="36.5" cy="52.5" r="1.5" fill="#fff"/>
+          <circle cx="65" cy="54" r="4.5" fill="#5c3a4d"/><circle cx="66.5" cy="52.5" r="1.5" fill="#fff"/>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#5c3a4d" stroke-width="3.5" stroke-linecap="round">
+          <path d="M 29 55 Q 35 48 41 55"/><path d="M 59 55 Q 65 48 71 55"/>
+        </g>
+        <polygon points="46,61 54,61 50,65" fill="#ff6b8b"/>
+        <path d="M 43 68 Q 46.5 72 50 67 Q 53.5 72 57 68" fill="none" stroke="#5c3a4d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 10 56 L 22 58 M 10 64 L 22 63 M 90 56 L 78 58 M 90 64 L 78 63" stroke="#5c3a4d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="cat-name">Ангелина</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label for="distanceSlider" class="label" id="statusText">Расстояние между нами: 100%</label>
+    <input type="range" id="distanceSlider" min="0" max="100" value="100">
+  </div>
+
+  <script>
+    const slider = document.getElementById('distanceSlider');
+    const statusText = document.getElementById('statusText');
+    const stage = document.getElementById('stage');
+    const leftCat = document.getElementById('leftCat');
+    const rightCat = document.getElementById('rightCat');
+
+    function updateCats() {
+      const val = Number(slider.value);
+      const isMobile = window.innerWidth <= 420;
+      const padding = isMobile ? 12 : 18;
+      const stageWidth = stage.clientWidth;
+      const catWidth = leftCat.offsetWidth || (isMobile ? 68 : 80);
+      const maxOffset = (stageWidth / 2) - catWidth + 2;
+      const progress = (100 - val) / 100;
+      const currentOffset = padding + (maxOffset - padding) * progress;
+
+      leftCat.style.left = currentOffset + 'px';
+      rightCat.style.right = currentOffset + 'px';
+
+      if (val === 0) {
+        stage.classList.add('together');
+        statusText.innerHTML = 'Наконец-то вместе 💕';
+      } else {
+        stage.classList.remove('together');
+        statusText.innerHTML = 'Расстояние между нами: ' + val + '%';
+      }
+    }
+
+    slider.addEventListener('input', updateCats);
+    slider.addEventListener('change', updateCats);
+    window.addEventListener('resize', updateCats);
+    updateCats();
+  </script>
+</body>
+</html>
